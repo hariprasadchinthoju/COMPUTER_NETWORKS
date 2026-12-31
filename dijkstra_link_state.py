@@ -1,4 +1,5 @@
-# Dijkstra's Algorithm for Link State Routing
+# Dijkstra's Algorithm for Link State Routing (Updated Graph)
+
 def dijkstra(graph, source):
     n = len(graph)
     distance = [float('inf')] * n
@@ -42,19 +43,20 @@ def get_path(previous, destination):
     return path
 
 
-# Network topology represented by an adjacency matrix.
+# Updated network topology represented by an adjacency matrix.
 # 0 means there is no direct link between two different nodes.
 graph = [
-    [0, 4, 0, 0, 0, 0, 0],
-    [4, 0, 8, 0, 0, 0, 0],
-    [0, 8, 0, 7, 0, 4, 0],
-    [0, 0, 7, 0, 9, 14, 0],
-    [0, 0, 0, 9, 0, 10, 0],
-    [0, 0, 4, 14, 10, 0, 2],
-    [0, 0, 0, 0, 0, 2, 0]
+    [0, 2, 5, 0, 0, 0, 0],  # A
+    [2, 0, 1, 4, 0, 0, 0],  # B
+    [5, 1, 0, 2, 0, 6, 0],  # C
+    [0, 4, 2, 0, 3, 7, 0],  # D
+    [0, 0, 0, 3, 0, 4, 8],  # E
+    [0, 0, 6, 7, 4, 0, 1],  # F
+    [0, 0, 0, 0, 8, 1, 0]   # G
 ]
 
 nodes = ["A", "B", "C", "D", "E", "F", "G"]
+
 print("LINK STATE ROUTING - DIJKSTRA'S ALGORITHM")
 print("Network Nodes:", " ".join(nodes))
 source_name = input("Enter source node (A-G): ").strip().upper()
@@ -64,6 +66,7 @@ if source_name not in nodes:
 else:
     source = nodes.index(source_name)
     distance, previous = dijkstra(graph, source)
+
     print("\nShortest paths from router", source_name)
     print("----------------------------------------")
     print("Destination\tCost\tShortest Path")
@@ -73,5 +76,10 @@ else:
         else:
             path = get_path(previous, destination)
             path_names = [nodes[node] for node in path]
-            print(nodes[destination], "\t\t", distance[destination],
-                  "\t", " -> ".join(path_names))
+            print(
+                nodes[destination],
+                "\t\t",
+                distance[destination],
+                "\t",
+                " -> ".join(path_names)
+            )
